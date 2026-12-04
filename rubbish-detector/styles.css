@@ -1,0 +1,75 @@
+[hidden] { display: none !important; }
+:root {
+  --bg: #0b1410;
+  --panel: #111d18;
+  --ink: #e9f3ee;
+  --muted: #93a89d;
+  --litter: #2ee6a6;
+  --flag: #ffc542;
+  --hazard: #ff5a6e;
+  --line: #22342b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+body { display: flex; flex-direction: column; overflow: hidden; }
+button, .btn { font: inherit; color: var(--ink); background: #1b2c24; border: 1px solid var(--line);
+  border-radius: 12px; min-height: 44px; padding: 0 16px; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, .btn:focus-within, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--litter); outline-offset: 2px; }
+.primary { background: var(--litter); color: #04140d; border-color: transparent; font-weight: 700; }
+
+.stage { position: relative; flex: 1; background: #000; }
+#view { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#cam { display: none; }
+
+.splash { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: 12px; padding: max(24px, env(safe-area-inset-top)) 28px 24px;
+  max-width: 520px; margin: 0 auto; }
+.splash h1 { font-size: 40px; line-height: 1.05; margin: 0 0 4px; letter-spacing: -.02em; }
+.splash h1::after { content: ""; display: block; width: 56px; height: 6px; margin-top: 12px;
+  background: linear-gradient(90deg, var(--litter) 0 60%, var(--flag) 60% 80%, var(--hazard) 80%); border-radius: 3px; }
+.splash p { margin: 0; max-width: 42ch; }
+.muted { color: var(--muted); font-size: 14px; }
+.link { color: var(--litter); text-decoration: underline; cursor: pointer; font-size: 15px; }
+
+.hud { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px;
+  display: flex; justify-content: space-between; pointer-events: none; }
+.pill { background: rgba(0,0,0,.6); border-radius: 999px; padding: 4px 12px; font-size: 13px;
+  font-variant-numeric: tabular-nums; }
+.target { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+  background: rgba(46,230,166,.95); color: #04140d; font-weight: 700; border-radius: 999px;
+  padding: 6px 16px; font-size: 14px; white-space: nowrap; }
+
+.panel { background: var(--panel); border-top: 1px solid var(--line);
+  padding: 12px 14px max(12px, env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+.counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center; }
+.counts b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.counts span { font-size: 13px; color: var(--muted); }
+.counts div:nth-child(1) b { color: var(--litter); }
+.counts div:nth-child(2) b { color: var(--flag); }
+.counts div:nth-child(3) b { color: var(--hazard); }
+.controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+
+dialog { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
+  width: min(92vw, 460px); padding: 20px; }
+dialog::backdrop { background: rgba(0,0,0,.6); }
+dialog h2 { margin: 0 0 12px; font-size: 22px; }
+dialog form { display: grid; gap: 14px; }
+.row { display: grid; gap: 6px; font-size: 15px; }
+.check { display: flex; gap: 10px; align-items: center; font-size: 15px; min-height: 32px; }
+input[type=range] { width: 100%; accent-color: var(--litter); }
+input[type=text], textarea { font: 16px/1.4 ui-monospace, monospace; color: var(--ink); background: #0b1410;
+  border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; width: 100%; }
+fieldset { border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 8px; padding: 12px; }
+legend { padding: 0 6px; color: var(--muted); font-size: 14px; }
+.actions { display: flex; justify-content: space-between; gap: 8px; }
+
+.events { position: fixed; left: 8px; right: 8px; top: 52px; max-height: 30vh;
+  background: rgba(8,14,11,.92); border: 1px solid var(--line); border-radius: 12px;
+  display: flex; flex-direction: column; }
+.events-head { display: flex; justify-content: space-between; align-items: center; padding: 6px 6px 6px 12px;
+  font-size: 13px; color: var(--muted); }
+.events pre { margin: 0; padding: 0 12px 12px; overflow: auto; font-size: 12px; line-height: 1.4; }
